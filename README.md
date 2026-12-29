@@ -37,5 +37,5 @@ The dashboards originally used a one-time price snapshot from March 4, 2023.
 Sizes: enter the size on the box, such as `7`, `6.5Y` or `8.5W`.
 
 Data: StockX prices supplied by [Packet](https://pckt.sh), from the team behind KicksDB.
-The key goes in `KICKSDB_API_KEY`. Not affiliated with either company.
+Not affiliated with either company.
 Built with help from Claude.
