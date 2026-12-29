@@ -10,6 +10,7 @@ The dashboards originally used a one-time price snapshot from March 4, 2023.
 2. The script looks up each pair by style number, finds my size, and saves the lowest ask.
    If three or fewer are listed, it uses the last sale when there is a recent one.
 3. `sheet_sync.gs` copies `data/tableau_feed.csv` into a Google Sheet, which Tableau Public reads.
+   Its `Last Refreshed` column is the date the prices were pulled, and the dashboards show it.
 
 ## Choices I made
 

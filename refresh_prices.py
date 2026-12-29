@@ -15,8 +15,9 @@ import os
 import statistics
 import sys
 import time
-from datetime import date
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -30,9 +31,9 @@ BACKUP_SIZES = ["6.5", "7", "8W"]  # tried in order when my size has no price
 
 LATEST_COLUMNS = ["style", "name", "size", "retail_price", "value_2023",
                   "market_value", "priced_on", "price_basis", "status"]
-# These match the original spreadsheet exactly. Renaming one breaks the dashboards.
+# The first nine match the original spreadsheet exactly. Renaming one breaks the dashboards.
 FEED_COLUMNS = ["Type", "Name", "Color", "Style", "Size", "Purchase Date", "Purchase Price",
-                "Market Value", "Gain/Loss"]
+                "Market Value", "Gain/Loss", "Last Refreshed"]
 HISTORY_COLUMNS = ["priced_on", "style", "size", "market_value", "price_basis"]
 
 
@@ -169,7 +170,7 @@ def size_label(size):
     return f"U.S. {kind}: {size}"
 
 
-def feed_row(pair, row):
+def feed_row(pair, row, refreshed_on):
     """Join a pair's own details to its price, using the dashboards' field names."""
     return {
         "Type": pair["type"], "Name": pair["name"], "Color": pair["color"],
@@ -178,6 +179,7 @@ def feed_row(pair, row):
         "Purchase Price": pair["retail_price"],  # retail, shown under the original name
         "Market Value": row["market_value"],
         "Gain/Loss": int(row["market_value"]) - int(pair["retail_price"]),
+        "Last Refreshed": refreshed_on,  # date of this run, the same on every row
     }
 
 
@@ -186,7 +188,8 @@ def main():
     if not api_key:
         sys.exit("Set KICKSDB_API_KEY first. See README.md.")
 
-    today = date.today().isoformat()
+    # GitHub runs on UTC, which is already tomorrow on a Pacific evening
+    today = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
     collection = read_csv(DATA / "collection.csv")
     previous = {(r["style"], r["size"]): r for r in read_csv(DATA / "latest_prices.csv")}
 
@@ -218,7 +221,7 @@ def main():
     write_csv(DATA / "latest_prices.csv", LATEST_COLUMNS, latest)
     write_csv(DATA / "price_history.csv", HISTORY_COLUMNS, history)
     write_csv(DATA / "tableau_feed.csv", FEED_COLUMNS,
-              [feed_row(pair, row) for pair, row in zip(collection, latest)])
+              [feed_row(pair, row, today) for pair, row in zip(collection, latest)])
 
 
 if __name__ == "__main__":
