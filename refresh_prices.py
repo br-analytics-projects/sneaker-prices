@@ -119,14 +119,21 @@ def refresh_pair(pair, previous, products, today):
 def main():
     import json
     h = {"Authorization": f"Bearer {os.environ['KICKSDB_API_KEY']}"}
-    r = requests.get(API_URL, headers=h, timeout=30, params={"query": "555088-106", "display[variants]": "true", "display[prices]": "true", "display[statistics]": "true", "market": "US"})
-    p = pick_product(r.json().get("data") or [], "555088-106")
-    print("PRODUCT", json.dumps({k: v for k, v in p.items() if k not in ("variants", "gallery", "gallery_360", "description")})[:3000])
-    v = [x for x in p["variants"] if parse_size(x.get("size", ""), x.get("size_type") or "") == (7.0, False)]
-    print("VARIANT", json.dumps(v)[:3000])
-    for path in (f"/{p['id']}/sales", f"/{p['id']}/sales/daily"):
-        r = requests.get(API_URL + path, headers=h, timeout=30, params={"market": "US", "limit": 5, "variant_id": v[0].get("id") if v else ""})
-        print("SALES", path, r.status_code, r.text[:1500])
+    for c in read_csv(DATA / "collection.csv"):
+        r = requests.get(API_URL, headers=h, timeout=30, params={"query": c["style"], "display[variants]": "true", "display[traits]": "true", "market": "US"})
+        if r.status_code != 200:
+            print("ROW", json.dumps({"style": c["style"], "err": r.status_code})); continue
+        p = pick_product(r.json().get("data") or [], c["style"])
+        out = {"style": c["style"], "size": c["size"], "found": bool(p)}
+        if p:
+            v = [x for x in p.get("variants") or [] if parse_size(x.get("size", ""), x.get("size_type") or "") == parse_size(c["size"])]
+            out.update(title=p.get("title"), traits=p.get("traits"), min=p.get("min_price"), avg=p.get("avg_price"),
+                       v=[{k: x.get(k) for k in ("id", "size", "size_type", "lowest_ask", "total_asks", "sales_count_60_days")} for x in v], sizes=[x.get("size") for x in p.get("variants") or []] if not v else None)
+            if v and (v[0].get("total_asks") or 0) <= 5:
+                q = requests.get(f"{API_URL}/{p['id']}/sales", headers=h, timeout=30, params={"market": "US", "limit": 3, "variant_id": v[0]["id"]})
+                out["sales"] = [(d.get("variant_id") == v[0]["id"], d.get("amount"), d.get("created_at", "")[:10]) for d in q.json().get("data") or []] if q.status_code == 200 else q.status_code
+        print("ROW", json.dumps(out))
+        time.sleep(0.4)
     sys.exit("probe done")
 
 
