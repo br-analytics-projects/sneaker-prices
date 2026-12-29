@@ -3,6 +3,7 @@
 Reads   data/collection.csv     one row per pair, which I maintain by hand
 Writes  data/latest_prices.csv  one row per pair, which Tableau reads
         data/price_history.csv  one row per pair per run, for trends
+        data/tableau_feed.csv   what the dashboards read, with their field names
 
 Prices are StockX asks supplied by Packet (https://pckt.sh), from the KicksDB
 team. An ask is what a seller wants, not what a buyer paid, so treat the
@@ -29,6 +30,8 @@ BACKUP_SIZES = ["6.5", "7", "8W"]  # tried in order when my size has no price
 
 LATEST_COLUMNS = ["style", "name", "size", "retail_price", "value_2023",
                   "market_value", "priced_on", "price_basis", "status"]
+FEED_COLUMNS = ["Type", "Name", "Color", "Style", "Size", "Purchase Date", "Retail Price",
+                "Market Value", "Gain/Loss", "Priced On", "Price Basis"]
 HISTORY_COLUMNS = ["priced_on", "style", "size", "market_value", "price_basis"]
 
 
@@ -159,6 +162,24 @@ def refresh_pair(pair, previous, products, today, last_sale=lambda product_id, v
     return row
 
 
+def size_label(size):
+    """'8.5W' -> "U.S. Women's Size: 8.5W", the wording the dashboards show."""
+    kind = {"W": "Women's Size", "Y": "Grade School Sizes"}.get(size[-1:].upper(), "Men's Size")
+    return f"U.S. {kind}: {size}"
+
+
+def feed_row(pair, row):
+    """Join a pair's own details to its price, using the dashboards' field names."""
+    return {
+        "Type": pair["type"], "Name": pair["name"], "Color": pair["color"],
+        "Style": pair["style"], "Size": size_label(pair["size"]),
+        "Purchase Date": pair["purchase_date"], "Retail Price": pair["retail_price"],
+        "Market Value": row["market_value"],
+        "Gain/Loss": int(row["market_value"]) - int(pair["retail_price"]),
+        "Priced On": row["priced_on"], "Price Basis": row["price_basis"],
+    }
+
+
 def main():
     api_key = os.environ.get("KICKSDB_API_KEY")
     if not api_key:
@@ -195,6 +216,8 @@ def main():
     history += [{column: row[column] for column in HISTORY_COLUMNS} for row in fresh]
     write_csv(DATA / "latest_prices.csv", LATEST_COLUMNS, latest)
     write_csv(DATA / "price_history.csv", HISTORY_COLUMNS, history)
+    write_csv(DATA / "tableau_feed.csv", FEED_COLUMNS,
+              [feed_row(pair, row) for pair, row in zip(collection, latest)])
 
 
 if __name__ == "__main__":

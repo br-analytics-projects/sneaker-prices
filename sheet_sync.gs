@@ -1,6 +1,6 @@
 // Google Apps Script: copies the latest prices from GitHub into this sheet.
 // Tableau Public reads the sheet and refreshes itself daily.
-const CSV_URL = "https://raw.githubusercontent.com/br-analytics-projects/sneaker-prices/main/data/latest_prices.csv";
+const CSV_URL = "https://raw.githubusercontent.com/br-analytics-projects/sneaker-prices/main/data/tableau_feed.csv";
 
 function syncPrices() {
   // UrlFetchApp throws on a failed download, so the old rows stay in place

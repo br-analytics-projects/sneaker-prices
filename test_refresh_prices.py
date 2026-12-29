@@ -63,3 +63,10 @@ def test_big_move_is_flagged():
     cheap = {**PRODUCT, "variants": [{"size": "7", "lowest_ask": 90}]}
     assert rp.refresh_pair(PAIR, None, [cheap], "2027-01-04")["status"].startswith("check")
     assert rp.refresh_pair(PAIR, None, [PRODUCT], "2027-01-04")["status"] == "ok"
+
+
+def test_feed_row_uses_dashboard_wording():
+    pair = {**PAIR, "type": "Nike Dunk Low", "color": "Purple", "purchase_date": "2020-02-07", "size": "8W"}
+    row = rp.feed_row(pair, {"market_value": 123, "priced_on": "2027-01-04", "price_basis": "x"})
+    assert row["Gain/Loss"] == 23
+    assert row["Size"] == "U.S. Women's Size: 8W"

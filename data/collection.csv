@@ -1,70 +1,70 @@
-style,name,size,retail_price,value_2023
-AQ9201-100,MMW Sail (W),8.5W,150,290
-CI0999-400,Supreme Blue,7,500,500
-CU8406-101,Comme des Garcons Black Grey,7,350,491
-DH1348-001,Patta Waves Monarch,6.5,160,285
-DM7866-140,Fragment x Travis Scott,6.5,150,1350
-554724-077,Hyper Royal Tumbled Leather,7,115,188
-575441-001,Bred Banned (2016) (GS),7Y,120,327
-555088-106,Metallic Navy (2016),7,160,160
-575441-104,Barons (GS),7Y,75,626
-861428-106,Not for Resale Varsity Red,6.5,160,966
-CD0461-007,Twist (W),8.5W,160,660
-575441-610,Bred Toe (GS),6.5Y,120,517
-575441-105,Dark Mocha (GS),6.5Y,130,485
-575441-403,Game Royal (GS),6.5Y,120,423
-555088-028,Shattered Backboard 3.0,7,160,420
-555088-201,Tokyo Bio Hack,7,170,358
-BV2613-600,Aleali May Court Lux (W),8.5W,160,266
-CD0461-046,NC to Chi Leather (W),8W,170,205
-575441-401,Hyper Royal (GS),6.5Y,120,164
-709999-003,Shadow (GS),7Y,90,475
-923840-805,Just Don Arctic Orange (GS),7Y,350,245
-DH3434-110,A Ma Maniére (W),7.5W,200,481
-DA3595-100,Fragment,6.5,200,299
-CK2925-001,Olivia Kim No Cover (W),8W,190,475
-408452-060,Bred (2019) (GS),6.5Y,140,438
-408452-160,Fire Red (2020) (GS),6.5Y,150,352
-AV3914-600,Fire Red Singles Day,8W,190,299
-CI0550-600,Aleali May (W),7.5W,190,486
-384665-106,Carmine (2021) (GS),6.5Y,150,146
-BV6281-006,Reflections of a Champion,7,225,143
-378038-100,Concord (2018) (GS),6.5Y,170,319
-378038-061,Playoffs Bred (2019) (GS),6.5Y,170,298
-CT8012-116,Cherry (2022),6.5,225,293
-378038-016,Platinum Tint (GS),6.5Y,170,231
-528896-160,Concord Bred (GS),6.5Y,135,242
-AH7860-100,White Concord (W),8W,185,232
-CT8013-602,Reverse Flu Game,7,190,204
-AO4606-700,Off-White Volt,7,170,701
-CN2405-900,Travis Scott Cactus Jack,6.5,160,507
-CD0917-600,Viotech OG,7,140,228
-AJ4585-001,Off-White Black,6.5,190,1149
-927508-700,Swarovski Gold (W),8W,400,282
-AA3831-002,Off-White Black (2018),6.5,250,568
-BV0833-016,Kendrick Lamar TDE the Championship,6.5,100,177
-DD1399-101,Syracuse (2021),6.5,110,252
-CT0856-100,Off-White Pine Green,7,170,880
-CU1726-500,Plum (2020),7,100,366
-DD1391-100,White Black Panda (2021),6.5,110,213
-DJ1173-700,Social Status Free Lunch Chocolate Milk,7,130,228
-DH2482-100,G-Dragon Peaceminusone Triple White,6.5,180,228
-BV0073-300,sacai Green Multi,7,155,503
-DH1347-100,sacai CLOT Kiss of Death Net Orange Blaze,5.5,170,224
-AH7767-101,Tom Sachs,6.5,550,457
-AA0871-717,Supreme Yellow,6.5,98,143
-CJ5378-700,Grateful Dead Bears Opti Yellow,7,110,889
-BQ6832-001,Raygun Tie-Dye Black,7,100,249
-AR1399-113,Ishod Wair Mismatch,7,100,142
-DD1503-100,Coast (W),8W,100,242
-555088-500,Court Purple White,7,170,544
-575441-134,White University Blue Black (GS),7,130,320
-398614-030,Pine Green (GS),6.5Y,140,140
-DJ5718-300,30th Anniversary Union Desert Moss,6.5,225,214
-408452-400,University Blue (GS),6.5Y,150,264
-BV0073-001,sacai Black,6.5,160,500
-DC0500-100,Dia de los Muertos (GS),6.5Y,100,106
-DJ1034-200,Aleali May Fortune (W),8W,190,265
-CV2469-001,Doernbecher (2019),6.5,200,200
-DM0028-002,Silver Bullet (2022),8W,185,128
-DN2857-330,Billie Eilish Ghost Green (W),8W,170,256
+style,type,name,color,size,purchase_date,retail_price,value_2023
+AQ9201-100,Nike Free TR 3 Flyknit SP,MMW Sail (W),White,8.5W,2019-06-27,150,290
+CI0999-400,Nike Air Max 95 Lux,Supreme Blue,Blue,7,2019-11-07,500,500
+CU8406-101,Nike Air Max 95,Comme des Garcons Black Grey,Grey,7,2020-01-18,350,491
+DH1348-001,Nike Air Max 1,Patta Waves Monarch,Orange,6.5,2021-10-15,160,285
+DM7866-140,Jordan 1 Retro Low OG SP,Fragment x Travis Scott,Blue,6.5,2021-08-13,150,1350
+554724-077,Jordan 1 Mid,Hyper Royal Tumbled Leather,Blue,7,2021-02-03,115,188
+575441-001,Jordan 1 Retro,Bred Banned (2016) (GS),Red,7Y,2016-09-01,120,327
+555088-106,Jordan 1 Retro,Metallic Navy (2016),White,7,2016-06-04,160,160
+575441-104,Jordan 1 Retro,Barons (GS),Grey,7Y,2021-01-25,75,626
+861428-106,Jordan 1 Retro High,Not for Resale Varsity Red,Red,6.5,2018-11-07,160,966
+CD0461-007,Jordan 1 Retro High,Twist (W),Black,8.5W,2019-05-10,160,660
+575441-610,Jordan 1 Retro High,Bred Toe (GS),Red,6.5Y,2018-02-24,120,517
+575441-105,Jordan 1 Retro High,Dark Mocha (GS),Brown,6.5Y,2020-10-31,130,485
+575441-403,Jordan 1 Retro High,Game Royal (GS),Blue,6.5Y,2018-03-24,120,423
+555088-028,Jordan 1 Retro High,Shattered Backboard 3.0,Orange,7,2019-10-26,160,420
+555088-201,Jordan 1 Retro High,Tokyo Bio Hack,Multi,7,2020-09-04,170,358
+BV2613-600,Jordan 1 Retro High,Aleali May Court Lux (W),Multi,8.5W,2018-12-22,160,266
+CD0461-046,Jordan 1 Retro High,NC to Chi Leather (W),Black,8W,2020-02-13,170,205
+575441-401,Jordan 1 Retro High,Hyper Royal (GS),Blue,6.5Y,2018-07-07,120,164
+709999-003,Jordan 1 Retro Low,Shadow (GS),Grey,7Y,2015-12-30,90,475
+923840-805,Jordan 2 Retro,Just Don Arctic Orange (GS),Pink,7Y,2021-09-22,350,245
+DH3434-110,Jordan 3 Retro,A Ma Maniére (W),White,7.5W,2021-09-25,200,481
+DA3595-100,Jordan 3 Retro,Fragment,White,6.5,2020-09-17,200,299
+CK2925-001,Jordan 4 Retro,Olivia Kim No Cover (W),Black,8W,2019-11-08,190,475
+408452-060,Jordan 4 Retro,Bred (2019) (GS),Red,6.5Y,2019-05-04,140,438
+408452-160,Jordan 4 Retro,Fire Red (2020) (GS),Red,6.5Y,2020-11-28,150,352
+AV3914-600,Jordan 4 Retro,Fire Red Singles Day,Red,8W,2018-11-11,190,299
+CI0550-600,Jordan 6 Retro,Aleali May (W),Pink,7.5W,2019-03-15,190,486
+384665-106,Jordan 6 Retro,Carmine (2021) (GS),Red,6.5Y,2021-02-14,150,146
+BV6281-006,Jordan 7 Retro,Reflections of a Champion,Grey,7,2019-06-08,225,143
+378038-100,Jordan 11 Retro,Concord (2018) (GS),Blue,6.5Y,2018-12-08,170,319
+378038-061,Jordan 11 Retro,Playoffs Bred (2019) (GS),Red,6.5Y,2019-12-14,170,298
+CT8012-116,Jordan 11 Retro,Cherry (2022),Red,6.5,2022-11-18,225,293
+378038-016,Jordan 11 Retro,Platinum Tint (GS),White,6.5Y,2018-10-27,170,231
+528896-160,Jordan 11 Retro Low,Concord Bred (GS),Red,6.5Y,2020-06-27,135,242
+AH7860-100,Jordan 11 Retro Low,White Concord (W),Blue,8W,2020-07-10,185,232
+CT8013-602,Jordan 12 Retro,Reverse Flu Game,Red,7,2020-12-26,190,204
+AO4606-700,Nike Air Force 1 Low,Off-White Volt,Green,7,2018-12-19,170,701
+CN2405-900,Nike Air Force 1 Low,Travis Scott Cactus Jack,Multi,6.5,2019-11-16,160,507
+CD0917-600,Nike Air Max 90,Viotech OG,Multi,7,2019-08-29,140,228
+AJ4585-001,Nike Air Max 97,Off-White Black,Black,6.5,2018-10-18,190,1149
+927508-700,Nike Air Max 97 LX,Swarovski Gold (W),gold,8W,2018-12-26,400,282
+AA3831-002,Nike Air VaporMax,Off-White Black (2018),Black,6.5,2018-03-30,250,568
+BV0833-016,Nike Cortez Kenny 3,Kendrick Lamar TDE the Championship,Black,6.5,2018-06-22,100,177
+DD1399-101,Nike Dunk High,Syracuse (2021),Orange,6.5,2021-03-10,110,252
+CT0856-100,Nike Dunk Low,Off-White Pine Green,Green,7,2019-12-20,170,880
+CU1726-500,Nike Dunk Low,Plum (2020),Purple,7,2020-02-07,100,366
+DD1391-100,Nike Dunk Low Retro,White Black Panda (2021),Black,6.5,2021-03-10,110,213
+DJ1173-700,Nike Dunk Mid,Social Status Free Lunch Chocolate Milk,Brown,7,2021-09-24,130,228
+DH2482-100,Nike Kwondo 1,G-Dragon Peaceminusone Triple White,White,6.5,2022-03-04,180,228
+BV0073-300,Nike LD Waffle,sacai Green Multi,Green,7,2019-05-30,155,503
+DH1347-100,Nike LD Waffle,sacai CLOT Kiss of Death Net Orange Blaze,Orange,5.5,2021-10-17,170,224
+AH7767-101,Nike Mars Yard Overshoe,Tom Sachs,White,6.5,2019-05-09,550,457
+AA0871-717,Nike SB Air Force 2 Low,Supreme Yellow,Yellow,6.5,2017-09-07,98,143
+CJ5378-700,Nike SB Dunk Low,Grateful Dead Bears Opti Yellow,Yellow,7,2020-07-24,110,889
+BQ6832-001,Nike SB Dunk Low,Raygun Tie-Dye Black,Black,7,2019-12-28,100,249
+AR1399-113,Nike SB Dunk Low Decon,Ishod Wair Mismatch,Grey,7,2018-06-01,100,142
+DD1503-100,Nike Dunk Low,Coast (W),Blue,8W,2021-02-18,100,242
+555088-500,Jordan 1 Retro High,Court Purple White,Purple,7,2020-04-11,170,544
+575441-134,Jordan 1 Retro High,White University Blue Black (GS),Blue,7,2021-03-06,130,320
+398614-030,Jordan 3 Retro,Pine Green (GS),Green,6.5Y,2021-10-30,140,140
+DJ5718-300,Jordan 4 Retro SP,30th Anniversary Union Desert Moss,Multi,6.5,2021-06-24,225,214
+408452-400,Jordan 4 Retro,University Blue (GS),Blue,6.5Y,2021-04-28,150,264
+BV0073-001,Nike LD Waffle,sacai Black,Black,6.5,2019-09-12,160,500
+DC0500-100,Jordan 1 Mid,Dia de los Muertos (GS),Pink,6.5Y,2020-10-15,100,106
+DJ1034-200,Jordan 14 Retro,Aleali May Fortune (W),Brown,8W,2021-08-19,190,265
+CV2469-001,Jordan 14 Retro,Doernbecher (2019),Purple,6.5,2019-12-07,200,200
+DM0028-002,Nike Air Max 97 OG,Silver Bullet (2022),Grey,8W,2022-11-11,185,128
+DN2857-330,Jordan 1 Retro AJKO,Billie Eilish Ghost Green (W),Green,8W,2021-09-30,170,256
