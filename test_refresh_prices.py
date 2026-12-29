@@ -6,7 +6,7 @@ PRODUCT = {"sku": "CU1726-500", "avg_price": 300, "variants": [
     {"size": "7", "size_type": "us m", "lowest_ask": 250},
     {"size": "8", "size_type": "us m", "lowest_ask": 0}]}
 PAIR = {"style": "CU1726-500", "name": "Plum", "size": "7",
-        "purchase_price": "100", "value_2023": "366"}
+        "retail_price": "100", "value_2023": "366"}
 
 
 def test_ignores_popular_product_with_wrong_style():
@@ -28,8 +28,29 @@ def test_uses_my_size():
     assert rp.get_price(PRODUCT, "7") == (250, "lowest ask, my size")
 
 
-def test_zero_ask_is_not_a_price():
-    assert rp.get_price(PRODUCT, "8") == (None, "no asks in my size")
+def test_no_ask_in_my_size_uses_a_backup_size():
+    assert rp.get_price(PRODUCT, "8") == (210, "lowest ask, size 6.5")
+
+
+def test_no_price_anywhere():
+    empty = {"variants": [{"size": "7", "lowest_ask": 0}]}
+    assert rp.get_price(empty, "7")[0] is None
+
+
+def test_style_number_with_a_space():
+    assert rp.pick_product([{"sku": "AH7767 101"}], "AH7767-101")
+
+
+def test_typical_ask_when_my_sizes_are_missing():
+    asks = [{"size": s, "lowest_ask": a} for s, a in (("9", 200), ("10", 230), ("11", 900))]
+    assert rp.get_price({"variants": asks}, "7") == (230, "typical ask, other sizes")
+    assert rp.get_price({"variants": asks[:2]}, "7")[0] is None
+
+
+def test_few_listed_uses_last_sale_when_there_is_one():
+    thin = {"id": "p", "variants": [{"id": "v", "size": "7", "lowest_ask": 966, "total_asks": 3}]}
+    assert rp.get_price(thin, "7", lambda p, v: 293) == (293, "last sale, my size")
+    assert rp.get_price(thin, "7", lambda p, v: None) == (966, "lowest ask, my size")
 
 
 def test_failed_lookup_keeps_old_value_and_date():

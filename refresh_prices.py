@@ -6,10 +6,12 @@ Writes  data/latest_prices.csv  one row per pair, which Tableau reads
 
 Prices are StockX asks supplied by Packet (https://pckt.sh), from the KicksDB
 team. An ask is what a seller wants, not what a buyer paid, so treat the
-results as estimates.
+results as estimates. When few pairs are listed, one seller can set the price,
+so the last sale is used instead if there is a recent one.
 """
 import csv
 import os
+import statistics
 import sys
 import time
 from datetime import date
@@ -21,8 +23,11 @@ API_URL = "https://api.pckt.sh/v1/kdb/stockx/products"
 DATA = Path(__file__).parent / "data"
 SNAPSHOT_DATE = "2023-03-04"  # when the original values were collected
 BIG_CHANGE = 0.60             # flag moves larger than 60% for a manual look
+FEW_LISTED = 3                # at or below this many asks, prefer the last sale
+MIN_SIZES = 3                 # sizes with asks needed for a typical price
+BACKUP_SIZES = ["6.5", "7", "8W"]  # tried in order when my size has no price
 
-LATEST_COLUMNS = ["style", "name", "size", "purchase_price", "value_2023",
+LATEST_COLUMNS = ["style", "name", "size", "retail_price", "value_2023",
                   "market_value", "priced_on", "price_basis", "status"]
 HISTORY_COLUMNS = ["priced_on", "style", "size", "market_value", "price_basis"]
 
@@ -55,10 +60,10 @@ def search(style, api_key):
 
 def pick_product(products, style):
     """Search results are ranked by popularity, so insist on the exact style."""
-    wanted = style.strip().upper()
+    wanted = style.strip().upper().replace(" ", "-")
     for product in products:
         # StockX sometimes lists several style numbers as "A/B"
-        listed = [s.strip().upper() for s in (product.get("sku") or "").split("/")]
+        listed = [s.strip().upper().replace(" ", "-") for s in (product.get("sku") or "").split("/")]
         if wanted in listed:
             return product
     return None
@@ -74,19 +79,57 @@ def parse_size(size, size_type=""):
         return None
 
 
-def get_price(product, size):
+def find_variant(product, size):
+    wanted = parse_size(size)
+    for variant in product.get("variants") or []:
+        found = parse_size(variant.get("size", ""), variant.get("size_type") or "")
+        if wanted and found == wanted:
+            return variant
+    return None
+
+
+def get_last_sale(product_id, variant_id, api_key):
+    """Most recent sale for one size, or None. Never worth stopping the run for."""
+    try:
+        response = requests.get(
+            f"{API_URL}/{product_id}/sales",
+            params={"variant_id": variant_id, "market": "US", "limit": 1},
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=30,
+        )
+        response.raise_for_status()
+        sales = response.json().get("data") or []
+    except requests.RequestException:
+        return None
+    # Check the size, in case the filter is ignored
+    return next((s["amount"] for s in sales if s.get("variant_id") == variant_id), None)
+
+
+def get_price(product, size, last_sale=lambda product_id, variant_id: None):
     """Return (price, basis), or (None, reason) when there is no usable price."""
     if not size:
         average = product.get("avg_price")
         return (average, "average, all sizes") if average else (None, "no price")
-    wanted = parse_size(size)
-    if wanted is None:
+    if parse_size(size) is None:
         return None, "size not readable"
-    for variant in product.get("variants") or []:
-        if parse_size(variant.get("size", ""), variant.get("size_type") or "") == wanted:
-            ask = variant.get("lowest_ask")
-            return (ask, "lowest ask, my size") if ask else (None, "no asks in my size")
-    return None, "size not listed"
+    backups = [s for s in BACKUP_SIZES if parse_size(s) != parse_size(size)]
+    for candidate in [size, *backups]:
+        variant = find_variant(product, candidate)
+        if variant is None:
+            continue
+        label = "my size" if candidate == size else f"size {candidate}"
+        few_listed = variant.get("total_asks", FEW_LISTED + 1) <= FEW_LISTED
+        if few_listed:
+            sale = last_sale(product.get("id"), variant.get("id"))
+            if sale:
+                return sale, f"last sale, {label}"
+        # One or two sellers in a size I don't own say little about my pair
+        if variant.get("lowest_ask") and not (few_listed and candidate != size):
+            return variant["lowest_ask"], f"lowest ask, {label}"
+    asks = [v["lowest_ask"] for v in product.get("variants") or [] if v.get("lowest_ask")]
+    if len(asks) >= MIN_SIZES:
+        return statistics.median(asks), "typical ask, other sizes"
+    return None, "too few listed in any size"
 
 
 def last_known(pair, previous):
@@ -98,13 +141,13 @@ def last_known(pair, previous):
     return "", "", ""
 
 
-def refresh_pair(pair, previous, products, today):
+def refresh_pair(pair, previous, products, today, last_sale=lambda product_id, variant_id: None):
     """Build one output row. A failed lookup keeps the old value and its date."""
     row = {column: pair.get(column, "") for column in LATEST_COLUMNS}
     old_value, old_date, old_basis = last_known(pair, previous)
 
     product = pick_product(products, pair["style"])
-    price, basis = get_price(product, pair["size"]) if product else (None, "style not found")
+    price, basis = get_price(product, pair["size"], last_sale) if product else (None, "style not found")
     if price is None:
         row.update(market_value=old_value, priced_on=old_date,
                    price_basis=old_basis, status=f"kept old value: {basis}")
@@ -136,7 +179,8 @@ def main():
             products = []
         except requests.RequestException:
             products = []
-        row = refresh_pair(pair, previous.get((pair["style"], pair["size"])), products, today)
+        row = refresh_pair(pair, previous.get((pair["style"], pair["size"])), products, today,
+                           lambda product_id, variant_id: get_last_sale(product_id, variant_id, api_key))
         latest.append(row)
         print(f"{row['style']:<12} {str(row['market_value']):>6}  {row['status']}")
         time.sleep(0.5)
