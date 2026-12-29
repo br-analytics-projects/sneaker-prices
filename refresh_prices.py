@@ -117,40 +117,17 @@ def refresh_pair(pair, previous, products, today):
 
 
 def main():
-    api_key = os.environ.get("KICKSDB_API_KEY")
-    if not api_key:
-        sys.exit("Set KICKSDB_API_KEY first. See README.md.")
-
-    today = date.today().isoformat()
-    collection = read_csv(DATA / "collection.csv")
-    previous = {(r["style"], r["size"]): r for r in read_csv(DATA / "latest_prices.csv")}
-
-    latest = []
-    for pair in collection:
-        try:
-            products = search(pair["style"], api_key)
-        except requests.HTTPError as error:
-            # A bad key or used-up credits will fail for every pair, so stop here
-            if error.response.status_code in (401, 403, 426, 429):
-                sys.exit(f"Packet refused the request: {error}. No files were changed.")
-            products = []
-        except requests.RequestException:
-            products = []
-        row = refresh_pair(pair, previous.get((pair["style"], pair["size"])), products, today)
-        latest.append(row)
-        print(f"{row['style']:<12} {str(row['market_value']):>6}  {row['status']}")
-        time.sleep(0.5)
-
-    fresh = [row for row in latest if row["priced_on"] == today]
-    print(f"\n{len(fresh)} of {len(latest)} pairs priced today")
-    if len(fresh) < len(latest) / 2:
-        sys.exit("Fewer than half the pairs were priced, so no files were changed.")
-
-    # Drop rows already written today so a second run does not double count
-    history = [r for r in read_csv(DATA / "price_history.csv") if r["priced_on"] != today]
-    history += [{column: row[column] for column in HISTORY_COLUMNS} for row in fresh]
-    write_csv(DATA / "latest_prices.csv", LATEST_COLUMNS, latest)
-    write_csv(DATA / "price_history.csv", HISTORY_COLUMNS, history)
+    import json
+    h = {"Authorization": f"Bearer {os.environ['KICKSDB_API_KEY']}"}
+    r = requests.get(API_URL, headers=h, timeout=30, params={"query": "555088-106", "display[variants]": "true", "display[prices]": "true", "display[statistics]": "true", "market": "US"})
+    p = pick_product(r.json().get("data") or [], "555088-106")
+    print("PRODUCT", json.dumps({k: v for k, v in p.items() if k not in ("variants", "gallery", "gallery_360", "description")})[:3000])
+    v = [x for x in p["variants"] if parse_size(x.get("size", ""), x.get("size_type") or "") == (7.0, False)]
+    print("VARIANT", json.dumps(v)[:3000])
+    for path in (f"/{p['id']}/sales", f"/{p['id']}/sales/daily"):
+        r = requests.get(API_URL + path, headers=h, timeout=30, params={"market": "US", "limit": 5, "variant_id": v[0].get("id") if v else ""})
+        print("SALES", path, r.status_code, r.text[:1500])
+    sys.exit("probe done")
 
 
 if __name__ == "__main__":
