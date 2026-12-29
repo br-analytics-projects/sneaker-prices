@@ -14,7 +14,7 @@ The dashboards originally used a one-time price snapshot from March 4, 2023.
 
 ## Choices I made
 
-- **Exact style number only.** Search results are ranked by popularity, so the first result can be the wrong shoe.
+- **Exact style number only.** Search results are ranked by popularity.
 - **A failed lookup keeps the old price and its old date.** Every value carries a `priced_on` date.
 - **No price in my size?** It tries 6.5, then 7, then women's 8. If those are missing too, it uses the median ask across other sizes. `price_basis` says which was used.
 - **Moves over 60% are flagged** in the `status` column for a manual look.
