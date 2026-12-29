@@ -4,8 +4,9 @@ Reads   data/collection.csv     one row per pair, which I maintain by hand
 Writes  data/latest_prices.csv  one row per pair, which Tableau reads
         data/price_history.csv  one row per pair per run, for trends
 
-Prices are StockX asks supplied by KicksDB (https://kicks.dev). An ask is what
-a seller wants, not what a buyer paid, so treat the results as estimates.
+Prices are StockX asks supplied by Packet (https://pckt.sh), from the KicksDB
+team. An ask is what a seller wants, not what a buyer paid, so treat the
+results as estimates.
 """
 import csv
 import os
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import requests
 
-API_URL = "https://api.kicks.dev/v3/stockx/products"
+API_URL = "https://api.pckt.sh/v1/kdb/stockx/products"
 DATA = Path(__file__).parent / "data"
 SNAPSHOT_DATE = "2023-03-04"  # when the original values were collected
 BIG_CHANGE = 0.60             # flag moves larger than 60% for a manual look
@@ -41,7 +42,7 @@ def write_csv(path, columns, rows):
 
 
 def search(style, api_key):
-    """Ask KicksDB for products matching a style number."""
+    """Ask Packet for products matching a style number."""
     response = requests.get(
         API_URL,
         params={"query": style, "display[variants]": "true", "market": "US"},
@@ -129,9 +130,9 @@ def main():
         try:
             products = search(pair["style"], api_key)
         except requests.HTTPError as error:
-            # A bad key or used-up quota will fail for every pair, so stop here
-            if error.response.status_code in (401, 402, 403, 429):
-                sys.exit(f"KicksDB refused the request: {error}. No files were changed.")
+            # A bad key or used-up credits will fail for every pair, so stop here
+            if error.response.status_code in (401, 403, 426, 429):
+                sys.exit(f"Packet refused the request: {error}. No files were changed.")
             products = []
         except requests.RequestException:
             products = []
