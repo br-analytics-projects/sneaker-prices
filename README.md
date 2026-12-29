@@ -22,7 +22,7 @@ The dashboards originally used a one-time price snapshot from March 4, 2023.
 ## Limits
 
 - Prices are asks, which tend to run higher than completed sales. Treat them as estimates.
-- `retail_price` is the original retail price, not what I paid.
+- `retail_price` is the original retail price, not what I paid. `tableau_feed.csv` calls it `Purchase Price` because the dashboards look for that name.
 - The 2023 values were collected differently, so a change since 2023 is not a clean measure of gain or loss.
 - A pair with no size in `collection.csv` gets the average across all sizes. See `price_basis`.
 

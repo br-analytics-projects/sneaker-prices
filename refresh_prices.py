@@ -30,8 +30,9 @@ BACKUP_SIZES = ["6.5", "7", "8W"]  # tried in order when my size has no price
 
 LATEST_COLUMNS = ["style", "name", "size", "retail_price", "value_2023",
                   "market_value", "priced_on", "price_basis", "status"]
-FEED_COLUMNS = ["Type", "Name", "Color", "Style", "Size", "Purchase Date", "Retail Price",
-                "Market Value", "Gain/Loss", "Priced On", "Price Basis"]
+# These match the original spreadsheet exactly. Renaming one breaks the dashboards.
+FEED_COLUMNS = ["Type", "Name", "Color", "Style", "Size", "Purchase Date", "Purchase Price",
+                "Market Value", "Gain/Loss"]
 HISTORY_COLUMNS = ["priced_on", "style", "size", "market_value", "price_basis"]
 
 
@@ -173,10 +174,10 @@ def feed_row(pair, row):
     return {
         "Type": pair["type"], "Name": pair["name"], "Color": pair["color"],
         "Style": pair["style"], "Size": size_label(pair["size"]),
-        "Purchase Date": pair["purchase_date"], "Retail Price": pair["retail_price"],
+        "Purchase Date": pair["purchase_date"],
+        "Purchase Price": pair["retail_price"],  # retail, shown under the original name
         "Market Value": row["market_value"],
         "Gain/Loss": int(row["market_value"]) - int(pair["retail_price"]),
-        "Priced On": row["priced_on"], "Price Basis": row["price_basis"],
     }
 
 

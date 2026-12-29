@@ -68,5 +68,7 @@ def test_big_move_is_flagged():
 def test_feed_row_uses_dashboard_wording():
     pair = {**PAIR, "type": "Nike Dunk Low", "color": "Purple", "purchase_date": "2020-02-07", "size": "8W"}
     row = rp.feed_row(pair, {"market_value": 123, "priced_on": "2027-01-04", "price_basis": "x"})
+    assert list(row) == rp.FEED_COLUMNS
+    assert row["Purchase Price"] == "100"
     assert row["Gain/Loss"] == 23
     assert row["Size"] == "U.S. Women's Size: 8W"
