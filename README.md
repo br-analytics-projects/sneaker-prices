@@ -1,1 +1,36 @@
-# sneaker-prices
+# Sneaker prices
+
+Updates the market value of my sneaker collection every week and feeds my
+[Tableau dashboards](https://public.tableau.com/app/profile/bernice.ramirez/viz/WhatShouldIWearToday/ExploreMyCollection).
+The dashboards originally used a one-time price snapshot from March 4, 2023.
+
+## How it works
+
+1. GitHub Actions runs `refresh_prices.py` every Monday.
+2. The script looks up each pair by style number, finds my size, and saves the lowest ask.
+3. `sheet_sync.gs` copies the result into a Google Sheet, which Tableau Public reads.
+
+## Choices I made
+
+- **Exact style number only.** Search results are ranked by popularity, so the first result can be the wrong shoe.
+- **A failed lookup keeps the old price and its old date.** Every value carries a `priced_on` date.
+- **Moves over 60% are flagged** in the `status` column for a manual look.
+- **If fewer than half the pairs are priced, nothing is saved.**
+
+## Limits
+
+- Prices are asks, which tend to run higher than completed sales. Treat them as estimates.
+- The 2023 values were collected differently, so a change since 2023 is not a clean measure of gain or loss.
+- A pair with no size in `collection.csv` gets the average across all sizes. See `price_basis`.
+
+## Run it
+
+    pip install -r requirements.txt pytest
+    python -m pytest
+    export KICKSDB_API_KEY="your key"
+    python refresh_prices.py
+
+Sizes: enter the size on the box, such as `7`, `6.5Y` or `8.5W`.
+
+Data: StockX prices supplied by [KicksDB](https://kicks.dev). Not affiliated with either.
+Built with help from Claude.
